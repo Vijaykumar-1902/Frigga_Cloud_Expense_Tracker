@@ -96,9 +96,19 @@ From the `frontend` directory:
 npm run build
 ```
 
-## Screenshots and Demo
+## Screenshots
 
-A tab-only demo video is being prepared. No screenshot or public demo video is currently included in this repository; the link will be added here when the recording is available.
+### Dashboard
+
+![Expense Tracker dashboard showing total and recent expenses](screenshots/dashboard.png)
+
+### Expenses
+
+![Expenses page with the expense list and Add Expense button](screenshots/expenses.png)
+
+### Categories
+
+![Categories page showing category budgets](screenshots/categories.png)
 
 ## AI Development Experience
 
