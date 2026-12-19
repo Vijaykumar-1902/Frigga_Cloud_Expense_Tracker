@@ -1,8 +1,7 @@
 import axios from 'axios';
 
-// Change baseURL to point directly to the backend
 const api = axios.create({
-  baseURL: 'http://localhost:5000/api'
+  baseURL: '/api'
 });
 
 export const getCategories = () => api.get('/categories');
