@@ -28,7 +28,3 @@ The API listens on port `5000` by default.
 - Track expenses by category
 - Manage categories and budgets
 - View recent expenses and totals on the dashboard
-
-## Demo
-
-[Watch the 55-second demo video](./frigga-cloud-expense-tracker-demo.webm).
