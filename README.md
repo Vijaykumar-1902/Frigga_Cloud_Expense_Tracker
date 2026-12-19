@@ -43,11 +43,8 @@ The API is organized into routes, controllers, and Mongoose models. The frontend
 | --- | --- | --- |
 | `GET` | `/api/expenses` | List expenses |
 | `POST` | `/api/expenses` | Create an expense |
-| `DELETE` | `/api/expenses/:id` | Delete an expense |
-| `GET` | `/api/expenses/summary/:month/:year` | Get a monthly summary |
 | `GET` | `/api/categories` | List categories |
 | `POST` | `/api/categories` | Create a category |
-| `DELETE` | `/api/categories/:id` | Delete a category |
 
 ## Requirements
 
