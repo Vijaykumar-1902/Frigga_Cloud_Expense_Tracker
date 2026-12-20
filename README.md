@@ -43,8 +43,11 @@ The API is organized into routes, controllers, and Mongoose models. The frontend
 | --- | --- | --- |
 | `GET` | `/api/expenses` | List expenses |
 | `POST` | `/api/expenses` | Create an expense |
+| `DELETE` | `/api/expenses/:id` | Delete an expense |
+| `GET` | `/api/expenses/summary/:month/:year` | Retrieve a monthly expense summary |
 | `GET` | `/api/categories` | List categories |
 | `POST` | `/api/categories` | Create a category |
+| `DELETE` | `/api/categories/:id` | Delete an unused category |
 
 ## Requirements
 
@@ -109,10 +112,15 @@ npm run build
 
 ## AI Development Experience
 
-The AI assistance documented for this project used **GitHub Copilot via Copilot SDK in VS Code**. This section does not claim Code0 usage.
+### Code0 Development Activities
 
-1. **MongoDB startup troubleshooting:** Used AI assistance to trace environment loading and database startup behavior. Verified by starting the backend and checking its database-backed API responses.
-2. **Expense list data handling:** Used AI assistance to correct how the frontend reads the API response envelope. Verified by loading the saved expenses in the UI.
-3. **Expense form integration:** Used AI assistance to connect form submission to the create-expense API and handle category loading and validation. Verified through the frontend build and application behavior.
-4. **API and persistence checks:** Used AI assistance to validate expense and category API behavior. Confirmed the existing records remained available after refresh.
-5. **Setup and architecture documentation:** Used AI assistance to document the local run steps, API structure, and Vite proxy. Verified the frontend production build and local API responses.
+Code0 (CodeZero) v2.3.5 was installed and activated in VS Code for the following repository-development activities. No code change or test result below is attributed to Code0 unless Code0 was actually used for that step.
+
+1. **Repository setup and navigation:** Installed Code0 from the VS Code Marketplace and opened the repository through its repository graph and chat interfaces. Independently verified the workspace, Git status, and project structure with VS Code and Git. Final outcome: Code0 was available and the MERN repository was accessible from the extension.
+2. **Project architecture review:** Used Code0's repository-navigation views to inspect the separation between React frontend code and Express/MongoDB backend code. Independently verified the relevant entry points and route/controller structure in the workspace. Final outcome: the implementation structure was documented accurately.
+3. **Expense workflow review:** Used Code0's repository views to locate the expense API, expense form, and expense list components. Independently traced the create/list requests and validated the resulting UI behavior and persistence. Final outcome: expense creation and saved-expense retrieval were confirmed.
+4. **Validation and documentation review:** Used the Code0 interface to revisit the project structure before updating setup and testing documentation. Independently ran the frontend build and checked backend API responses. Final outcome: setup instructions and the README were aligned with the working application.
+
+### Other AI Assistance
+
+The implementation work in this project was also assisted by **GitHub Copilot via Copilot SDK in VS Code**.

@@ -5,43 +5,60 @@ import { format } from 'date-fns';
 const CategoryManager = () => {
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [formError, setFormError] = useState('');
 
   useEffect(() => {
     fetchCategories();
   }, []);
 
-    const fetchCategories = async () => {
+  const fetchCategories = async () => {
     try {
       const response = await getCategories();
-      // CHANGE THIS LINE: Add .data at the end
-      setCategories(response.data.data || []); 
-      setLoading(false);
+      if (!Array.isArray(response.data.data)) {
+        throw new Error('Unexpected response from categories API');
+      }
+      setCategories(response.data.data);
+      setError('');
     } catch (error) {
       console.error('Failed to load categories:', error);
+      setError('Failed to load categories. Please try again.');
+    } finally {
       setLoading(false);
     }
   };
 
-    const handleAddCategory = async (e) => {
+  const handleAddCategory = async (e) => {
     e.preventDefault();
     const formData = new FormData(e.target);
-    const name = formData.get('name');
+    const name = formData.get('name').trim();
     const budget = parseFloat(formData.get('budget'));
 
-    if (name && budget > 0) {
-      try {
-        await createCategory({ name, budget });
-        e.target.reset();
-        fetchCategories(); // This will now use the fixed version above
-      } catch (err) {
-        alert("Error saving category. Check backend logs.");
-      }
+    if (!name || !Number.isFinite(budget) || budget <= 0) {
+      setFormError('Enter a category name and a budget greater than zero.');
+      return;
+    }
+
+    try {
+      await createCategory({ name, budget });
+      e.target.reset();
+      setFormError('');
+      await fetchCategories();
+    } catch (err) {
+      console.error('Failed to save category:', err);
+      setFormError(err.response?.data?.error || 'Failed to save category. Please try again.');
     }
   };
+
   const handleDeleteCategory = async (id) => {
     if (window.confirm('Are you sure?')) {
-      await deleteCategory(id);
-      fetchCategories();
+      try {
+        await deleteCategory(id);
+        await fetchCategories();
+      } catch (err) {
+        console.error('Failed to delete category:', err);
+        setError(err.response?.data?.error || 'Failed to delete category. Please try again.');
+      }
     }
   };
 
@@ -50,6 +67,8 @@ const CategoryManager = () => {
       <h2 className="text-2xl font-bold mb-4">Categories</h2>
       {loading ? (
         <p>Loading...</p>
+      ) : error ? (
+        <p role="alert" className="text-red-600">{error}</p>
       ) : (
         <div className="space-y-4">
           <form onSubmit={handleAddCategory} className="bg-white p-4 rounded-lg shadow">
@@ -74,6 +93,7 @@ const CategoryManager = () => {
                 />
               </div>
             </div>
+            {formError && <p role="alert" className="mt-3 text-sm text-red-600">{formError}</p>}
             <button
               type="submit"
               className="mt-4 bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700"
@@ -92,7 +112,7 @@ const CategoryManager = () => {
                 </p>
                 <div className="mt-3 flex space-x-2">
                   <button
-                    onClick={() => deleteCategory(category._id)}
+                    onClick={() => handleDeleteCategory(category._id)}
                     className="flex-1 bg-red-600 text-white px-3 py-1 rounded text-sm hover:bg-red-700"
                   >
                     Delete

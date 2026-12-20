@@ -33,9 +33,9 @@ const ExpenseForm = ({ expense, onClose, onSubmit }) => {
     const amount = parseFloat(formData.get('amount'));
     const date = formData.get('date');
     const categoryId = formData.get('category');
-    const description = formData.get('description');
+    const description = formData.get('description').trim();
 
-    if (amount >= 0.01 && categoryId && description) {
+    if (Number.isFinite(amount) && amount >= 0.01 && categoryId && description) {
       const expenseData = { amount, date, category: categoryId, description };
       setSubmitError('');
       try {

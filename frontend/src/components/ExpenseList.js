@@ -36,8 +36,13 @@ const ExpenseList = () => {
 
   const handleDelete = async (id) => {
     if (window.confirm('Are you sure?')) {
-      await deleteExpense(id);
-      fetchExpenses();
+      try {
+        await deleteExpense(id);
+        await fetchExpenses();
+      } catch (error) {
+        console.error('Failed to delete expense:', error);
+        setError(error.response?.data?.error || 'Failed to delete expense. Please try again.');
+      }
     }
   };
 
