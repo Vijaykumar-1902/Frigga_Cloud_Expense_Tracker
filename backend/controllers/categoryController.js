@@ -15,14 +15,16 @@ exports.createCategory = asyncHandler(async (req, res) => {
 exports.deleteCategory = asyncHandler(async (req, res) => {
   const expenseCount = await Expense.countDocuments({ category: req.params.id });
   if (expenseCount > 0) {
-    res.status(409);
-    throw new Error('Category cannot be deleted because expenses are assigned to it');
+    const error = new Error('Category cannot be deleted because expenses are assigned to it');
+    error.statusCode = 409;
+    throw error;
   }
 
   const category = await Category.findByIdAndDelete(req.params.id);
   if (!category) {
-    res.status(404);
-    throw new Error('Category not found');
+    const error = new Error('Category not found');
+    error.statusCode = 404;
+    throw error;
   }
   res.json({ success: true, data: {} });
 });

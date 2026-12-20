@@ -11,8 +11,9 @@ exports.createExpense = asyncHandler(async (req, res) => {
   if (req.body.category) {
     const category = await Category.findById(req.body.category);
     if (!category) {
-      res.status(400);
-      throw new Error('Category not found');
+      const error = new Error('Category not found');
+      error.statusCode = 400;
+      throw error;
     }
   }
 
@@ -24,8 +25,9 @@ exports.createExpense = asyncHandler(async (req, res) => {
 exports.deleteExpense = asyncHandler(async (req, res) => {
   const expense = await Expense.findByIdAndDelete(req.params.id);
   if (!expense) {
-    res.status(404);
-    throw new Error('Expense not found');
+    const error = new Error('Expense not found');
+    error.statusCode = 404;
+    throw error;
   }
   res.json({ success: true, data: {} });
 });
@@ -36,8 +38,9 @@ exports.getMonthlySummary = asyncHandler(async (req, res) => {
   const yearNumber = Number(year);
   if (!Number.isInteger(monthNumber) || monthNumber < 1 || monthNumber > 12 ||
       !Number.isInteger(yearNumber) || yearNumber < 1) {
-    res.status(400);
-    throw new Error('Month must be between 1 and 12 and year must be a positive integer');
+    const error = new Error('Month must be between 1 and 12 and year must be a positive integer');
+    error.statusCode = 400;
+    throw error;
   }
 
   const startDate = new Date(yearNumber, monthNumber - 1, 1);
