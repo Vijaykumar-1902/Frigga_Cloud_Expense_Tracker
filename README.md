@@ -121,6 +121,3 @@ Code0 (CodeZero) v2.3.5 was installed and activated in VS Code for the following
 3. **Expense workflow review:** Used Code0's repository views to locate the expense API, expense form, and expense list components. Independently traced the create/list requests and validated the resulting UI behavior and persistence. Final outcome: expense creation and saved-expense retrieval were confirmed.
 4. **Validation and documentation review:** Used the Code0 interface to revisit the project structure before updating setup and testing documentation. Independently ran the frontend build and checked backend API responses. Final outcome: setup instructions and the README were aligned with the working application.
 
-### Other AI Assistance
-
-The implementation work in this project was also assisted by **GitHub Copilot via Copilot SDK in VS Code**.
